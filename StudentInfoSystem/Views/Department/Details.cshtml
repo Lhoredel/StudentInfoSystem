@@ -1,0 +1,58 @@
+@model StudentInfoSystem.Models.Department
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-3">
+            <div class="card-header bg-white">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-building me-2 text-success"></i>@Model.Name</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tr><td class="text-muted fw-semibold" width="120">Code</td><td><span class="badge bg-success">@Model.Code</span></td></tr>
+                    <tr><td class="text-muted fw-semibold">Description</td><td>@(Model.Description ?? "-")</td></tr>
+                    <tr><td class="text-muted fw-semibold">Courses</td><td><span class="badge bg-primary">@Model.Courses.Count</span></td></tr>
+                    <tr><td class="text-muted fw-semibold">Instructors</td><td><span class="badge bg-warning text-dark">@Model.Instructors.Count</span></td></tr>
+                </table>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.DepartmentId" class="btn btn-primary btn-sm"><i class="bi bi-pencil me-1"></i>Edit</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        @if (Model.Courses.Any())
+        {
+            <div class="card mb-3">
+                <div class="card-header bg-white"><h6 class="mb-0 fw-bold">Courses</h6></div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        @foreach (var c in Model.Courses)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @c.Name <span class="badge bg-primary">@c.Code</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+        @if (Model.Instructors.Any())
+        {
+            <div class="card">
+                <div class="card-header bg-white"><h6 class="mb-0 fw-bold">Instructors</h6></div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        @foreach (var i in Model.Instructors)
+                        {
+                            <li class="list-group-item">@i.FullName <small class="text-muted">- @i.Specialization</small></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </div>
+</div>

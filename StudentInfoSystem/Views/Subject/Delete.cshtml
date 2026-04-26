@@ -1,0 +1,25 @@
+@model StudentInfoSystem.Models.Subject
+@{
+    ViewData["Title"] = "Delete Subject";
+}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white"><h6 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Confirm Delete</h6></div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr><td class="fw-semibold">Name</td><td>@Model.Name</td></tr>
+                    <tr><td class="fw-semibold">Code</td><td>@Model.Code</td></tr>
+                    <tr><td class="fw-semibold">Instructor</td><td>@Model.Instructor?.FullName</td></tr>
+                </table>
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="SubjectId" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Delete</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

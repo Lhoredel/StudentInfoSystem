@@ -1,0 +1,24 @@
+@model StudentInfoSystem.Models.Course
+@{
+    ViewData["Title"] = "Course Details";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white"><h6 class="mb-0 fw-bold">@Model.Name</h6></div>
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tr><td class="fw-semibold text-muted" width="130">Code</td><td><span class="badge" style="background:#8b5cf6">@Model.Code</span></td></tr>
+                    <tr><td class="fw-semibold text-muted">Units</td><td>@Model.Units</td></tr>
+                    <tr><td class="fw-semibold text-muted">Department</td><td>@Model.Department?.Name</td></tr>
+                    <tr><td class="fw-semibold text-muted">Description</td><td>@(Model.Description ?? "-")</td></tr>
+                    <tr><td class="fw-semibold text-muted">Students</td><td><span class="badge bg-info">@Model.Students.Count enrolled</span></td></tr>
+                </table>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-primary btn-sm">Edit</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back</a>
+            </div>
+        </div>
+    </div>
+</div>

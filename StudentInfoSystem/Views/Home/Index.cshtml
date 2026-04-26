@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-3 mb-4">
+    @{
+        var stats = new[]
+        {
+            new { Label = "Students", Count = ViewBag.StudentCount, Icon = "people-fill", Color = "#3b82f6", Link = "/Student" },
+            new { Label = "Courses", Count = ViewBag.CourseCount, Icon = "book-fill", Color = "#8b5cf6", Link = "/Course" },
+            new { Label = "Departments", Count = ViewBag.DepartmentCount, Icon = "building", Color = "#10b981", Link = "/Department" },
+            new { Label = "Instructors", Count = ViewBag.InstructorCount, Icon = "person-badge-fill", Color = "#f59e0b", Link = "/Instructor" },
+            new { Label = "Subjects", Count = ViewBag.SubjectCount, Icon = "journal-text", Color = "#ef4444", Link = "/Subject" },
+            new { Label = "Enrollments", Count = ViewBag.EnrollmentCount, Icon = "clipboard-check-fill", Color = "#06b6d4", Link = "/Enrollment" },
+        };
+    }
+    @foreach (var stat in stats)
+    {
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="@stat.Link" class="text-decoration-none">
+                <div class="card h-100 text-center py-3 px-2" style="border-top: 4px solid @stat.Color; transition: transform 0.15s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="bi bi-@stat.Icon fs-2 mb-2" style="color:@stat.Color"></i>
+                    <div class="fs-4 fw-bold text-dark">@stat.Count</div>
+                    <div class="text-muted small">@stat.Label</div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-header bg-white py-3">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-diagram-3 me-2 text-primary"></i>System Relationships</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th>From</th>
+                        <th>Relationship</th>
+                        <th>To</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="badge bg-success">Department</span></td><td>has many</td><td><span class="badge bg-primary">Courses</span></td><td><small class="text-muted">One-to-Many</small></td></tr>
+                    <tr><td><span class="badge bg-success">Department</span></td><td>has many</td><td><span class="badge bg-warning text-dark">Instructors</span></td><td><small class="text-muted">One-to-Many</small></td></tr>
+                    <tr><td><span class="badge bg-primary">Course</span></td><td>has many</td><td><span class="badge bg-info">Students</span></td><td><small class="text-muted">One-to-Many</small></td></tr>
+                    <tr><td><span class="badge bg-warning text-dark">Instructor</span></td><td>teaches many</td><td><span class="badge bg-secondary">Subjects</span></td><td><small class="text-muted">One-to-Many</small></td></tr>
+                    <tr><td><span class="badge bg-info">Student</span></td><td>has many</td><td><span class="badge bg-danger">Enrollments</span></td><td><small class="text-muted">One-to-Many</small></td></tr>
+                    <tr><td><span class="badge bg-secondary">Subject</span></td><td>has many</td><td><span class="badge bg-danger">Enrollments</span></td><td><small class="text-muted">One-to-Many</small></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

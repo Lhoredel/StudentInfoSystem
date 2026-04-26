@@ -1,0 +1,52 @@
+@model StudentInfoSystem.Models.Instructor
+@{
+    ViewData["Title"] = "Instructor Details";
+}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-3">
+            <div class="card-header bg-white"><h6 class="mb-0 fw-bold">@Model.FullName</h6></div>
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tr><td class="fw-semibold text-muted" width="140">Employee ID</td><td><span class="badge bg-secondary">@Model.EmployeeId</span></td></tr>
+                    <tr><td class="fw-semibold text-muted">Email</td><td>@Model.Email</td></tr>
+                    <tr><td class="fw-semibold text-muted">Specialization</td><td>@(Model.Specialization ?? "-")</td></tr>
+                    <tr><td class="fw-semibold text-muted">Department</td><td>@Model.Department?.Name</td></tr>
+                    <tr><td class="fw-semibold text-muted">Hire Date</td><td>@Model.HireDate.ToString("MMM dd, yyyy")</td></tr>
+                </table>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.InstructorId" class="btn btn-primary btn-sm">Edit</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-white"><h6 class="mb-0 fw-bold">Subjects Teaching (@Model.Subjects.Count)</h6></div>
+            <div class="card-body p-0">
+                @if (Model.Subjects.Any())
+                {
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>Subject</th><th>Code</th><th>Units</th><th>Schedule</th></tr></thead>
+                        <tbody>
+                            @foreach (var s in Model.Subjects)
+                            {
+                                <tr>
+                                    <td>@s.Name</td>
+                                    <td><span class="badge bg-secondary">@s.Code</span></td>
+                                    <td>@s.Units</td>
+                                    <td class="small text-muted">@(s.Schedule ?? "-")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4"><i class="bi bi-inbox fs-3"></i><p class="mt-2">No subjects assigned</p></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

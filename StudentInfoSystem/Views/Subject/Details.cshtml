@@ -1,0 +1,53 @@
+@model StudentInfoSystem.Models.Subject
+@{
+    ViewData["Title"] = "Subject Details";
+}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-3">
+            <div class="card-header bg-white"><h6 class="mb-0 fw-bold">@Model.Name</h6></div>
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tr><td class="fw-semibold text-muted" width="130">Code</td><td><span class="badge bg-danger">@Model.Code</span></td></tr>
+                    <tr><td class="fw-semibold text-muted">Units</td><td>@Model.Units</td></tr>
+                    <tr><td class="fw-semibold text-muted">Instructor</td><td>@Model.Instructor?.FullName</td></tr>
+                    <tr><td class="fw-semibold text-muted">Schedule</td><td>@(Model.Schedule ?? "-")</td></tr>
+                    <tr><td class="fw-semibold text-muted">Room</td><td>@(Model.Room ?? "-")</td></tr>
+                    <tr><td class="fw-semibold text-muted">Description</td><td>@(Model.Description ?? "-")</td></tr>
+                </table>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.SubjectId" class="btn btn-primary btn-sm">Edit</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-white"><h6 class="mb-0 fw-bold">Enrolled Students (@Model.Enrollments.Count)</h6></div>
+            <div class="card-body p-0">
+                @if (Model.Enrollments.Any())
+                {
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>Student</th><th>Student No.</th><th>Status</th><th>Grade</th></tr></thead>
+                        <tbody>
+                            @foreach (var e in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@e.Student?.FullName</td>
+                                    <td><span class="badge bg-secondary">@e.Student?.StudentNumber</span></td>
+                                    <td><span class="badge bg-success">@e.Status</span></td>
+                                    <td>@(e.Grade?.ToString("F1") ?? "-")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4"><i class="bi bi-inbox fs-3"></i><p class="mt-2">No students enrolled</p></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

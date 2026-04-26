@@ -1,0 +1,62 @@
+@model StudentInfoSystem.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-3">
+            <div class="card-header bg-info bg-opacity-10">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-person-circle me-2 text-info"></i>@Model.FullName</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tr><td class="fw-semibold text-muted" width="140">Student Number</td><td><span class="badge bg-secondary">@Model.StudentNumber</span></td></tr>
+                    <tr><td class="fw-semibold text-muted">Email</td><td>@Model.Email</td></tr>
+                    <tr><td class="fw-semibold text-muted">Gender</td><td>@(Model.Gender ?? "-")</td></tr>
+                    <tr><td class="fw-semibold text-muted">Date of Birth</td><td>@(Model.DateOfBirth?.ToString("MMM dd, yyyy") ?? "-")</td></tr>
+                    <tr><td class="fw-semibold text-muted">Address</td><td>@(Model.Address ?? "-")</td></tr>
+                    <tr><td class="fw-semibold text-muted">Course</td><td>@Model.Course?.Name</td></tr>
+                    <tr><td class="fw-semibold text-muted">Department</td><td>@Model.Course?.Department?.Name</td></tr>
+                    <tr><td class="fw-semibold text-muted">Enrolled On</td><td>@Model.EnrollmentDate.ToString("MMM dd, yyyy")</td></tr>
+                </table>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-primary btn-sm"><i class="bi bi-pencil me-1"></i>Edit</a>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-clipboard-check me-2 text-danger"></i>Enrolled Subjects (@Model.Enrollments.Count)</h6>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.Enrollments.Any())
+                {
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr><th>Subject</th><th>Code</th><th>Status</th><th>Grade</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var e in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@e.Subject?.Name</td>
+                                    <td><span class="badge bg-secondary">@e.Subject?.Code</span></td>
+                                    <td><span class="badge bg-success">@e.Status</span></td>
+                                    <td>@(e.Grade?.ToString("F1") ?? "-")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4"><i class="bi bi-inbox fs-3"></i><p class="mt-2 mb-0">No enrollments</p></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
